@@ -14,7 +14,7 @@
 
         body {
             background-color: #09090b;
-            background-image: 
+            background-image:
                 linear-gradient(to right, rgba(9,9,11,0.45) 0%, rgba(9,9,11,0.92) 18%, rgba(9,9,11,0.92) 82%, rgba(9,9,11,0.45) 100%),
                 url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
@@ -128,7 +128,7 @@
 
         .section-title {
             font-size: 17px; color: #fff; border-bottom: 2px solid #ff3300; padding-bottom: 6px;
-            margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
         }
 
         .garage-car-img-box {
@@ -155,8 +155,8 @@
         .profile-status { font-size: 10px; color: #4ade80; }
 
         .avatar-bars-row { display: flex; gap: 10px; align-items: center; }
-        .driver-avatar { 
-            width: 54px; height: 62px; background: #27272f; border: 1px solid #52525b; border-radius: 4px; 
+        .driver-avatar {
+            width: 54px; height: 62px; background: #27272f; border: 1px solid #52525b; border-radius: 4px;
             display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; position: relative; transition: 0.2s;
         }
         .driver-avatar:hover { border-color: #facc15; transform: scale(1.03); }
@@ -207,6 +207,37 @@
         .item-card img { width: 100%; height: 110px; object-fit: cover; border-radius: 4px; border: 1px solid #333; }
         .item-card h4 { font-size: 14px; color: #fff; }
         .item-card p { font-size: 12px; color: #a1a1aa; }
+
+        /* 4 НИВА НА РЕДКОСТ ЗА ЧАСТИТЕ */
+        .rarity-badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; margin-bottom: 4px; }
+        .rarity-common { background: #3f3f46; color: #e4e4e7; border: 1px solid #71717a; }
+        .rarity-rare { background: #1d4ed8; color: #dbeafe; border: 1px solid #60a5fa; }
+        .rarity-epic { background: #6d28d9; color: #f3e8ff; border: 1px solid #c084fc; }
+        .rarity-legendary { background: #991b1b; color: #fee2e2; border: 1px solid #f87171; }
+        .card-common { border-left: 3px solid #9ca3af; }
+        .card-rare { border-left: 3px solid #3b82f6; }
+        .card-epic { border-left: 3px solid #a855f7; }
+        .card-legendary { border-left: 3px solid #ef4444; }
+
+        .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+        /* БАНКА С ПОДМЕНЮТА */
+        .bank-subtabs { display: flex; flex-wrap: wrap; gap: 6px; background: #111115; padding: 8px; border: 1px solid #27272a; border-radius: 6px; margin-bottom: 14px; }
+        .bank-subtab-btn { background: #1e1e26; color: #d4d4d8; border: 1px solid #33333f; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold; }
+        .bank-subtab-btn.active { background: #d97706; color: #fff; border-color: #fbbf24; }
+        .bank-subpanel { display: none; }
+        .bank-subpanel.active { display: block; }
+        .bank-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+        .bank-box { background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 14px; }
+        .bank-box h4 { color: #facc15; margin-bottom: 8px; font-size: 14px; }
+        .bank-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+        .bank-row input, .bank-row select { padding: 6px 8px; background: #09090b; border: 1px solid #444; color: #fff; border-radius: 4px; width: 125px; }
+
+        /* ОТБОРИ Ф1 */
+        .crew-box { background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 14px; margin-bottom: 12px; }
+        .crew-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+        .crew-table th, .crew-table td { border-bottom: 1px solid #26262e; padding: 7px 6px; text-align: left; }
+        .crew-table th { color: #facc15; }
 
         .black-market-card {
             border: 1px solid #eab308 !important;
@@ -262,7 +293,7 @@
 <body>
 
     <div class="top-ticker">
-        🔥 Добре дошъл в DRAGX! Смяна на аватари, бои за коли, стикери и учебен център! 🏎️💨
+        🔥 Добре дошъл в DRAGX! 4 нива тунинг части, Банка с подменюта и Отбори в стил Формула 1! 🏎️💨
     </div>
 
     <div class="game-wrapper">
@@ -281,7 +312,7 @@
                     <div class="ad-avatar">🏎️</div>
                     <div class="ad-text">
                         <strong>TurboKing</strong>
-                        <p>Продавам рядко Хибридно Турбо +75 к.с.! Пишете на ЛС.</p>
+                        <p>Продавам легендарни части и турбо китове! Пишете на ЛС.</p>
                     </div>
                 </div>
 
@@ -289,7 +320,7 @@
                     <div class="ad-avatar">🏁</div>
                     <div class="ad-text">
                         <strong>DriftMaster</strong>
-                        <p>Търся сериозни пилоти за отбор Street Kings! Само 200+ к.с.</p>
+                        <p>Търся пилот, механик, гумаджия и инженер за Ф1 отбор (Ниво 12+)!</p>
                     </div>
                 </div>
 
@@ -315,19 +346,19 @@
         <!-- ЕКРАН ЗА ВХОД -->
         <div class="login-screen" id="loginScreen">
             <h1 style="color: #ff3300; font-size: 32px; margin-bottom: 8px;">ВЛЕЗ НА УЛИЦАТА</h1>
-            <p style="color: #a1a1aa; margin-bottom: 20px; font-size: 14px;">Персонализирай своя аватар, боядисай колата и стани №1!</p>
-            
+            <p style="color: #a1a1aa; margin-bottom: 20px; font-size: 14px;">Влез с профил от базата или с бърз тестов профил!</p>
+
             <div class="login-box">
                 <input type="text" id="usernameInput" placeholder="Име на пилота (напр. StreetRacer)">
                 <input type="password" id="passwordInput" placeholder="Парола">
-                <button class="btn btn-red" style="padding: 10px; font-size: 14px;" onclick="enterGame()">🏁 ВХОД В ИГРАТА</button>
-                <button class="btn btn-green" style="padding: 10px; font-size: 14px;" onclick="enterGame()">⚡ Бърз Тест Вход</button>
+                <button class="btn btn-red" style="padding: 10px; font-size: 14px;" onclick="loginWithDb()">🏁 ВХОД (База данни)</button>
+                <button class="btn btn-green" style="padding: 10px; font-size: 14px;" onclick="enterGame(true)">⚡ Бърз Тест Вход</button>
             </div>
         </div>
 
         <!-- ОСНОВЕН ИНТЕРФЕЙС -->
         <div class="main-layout" id="mainLayout">
-            
+
             <!-- ЛЯВО МЕНЮ -->
             <aside class="left-sidebar">
                 <button class="nav-item active" onclick="switchTab(event, 'tab-garage')"><span class="nav-icon">🏠</span> Моят Гараж</button>
@@ -369,7 +400,7 @@
                             <span style="background: #ff3300; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 3px; font-weight: bold;">АКТИВЕН АВТОМОБИЛ</span>
                             <h3 id="garageCarTitle" style="font-size: 22px; margin-top: 6px;">Volkswagen Golf 4 1.9 TDI</h3>
                             <p style="color: #a1a1aa; font-size: 13px; margin-top: 4px;">
-                                Мощност: <b style="color: #fff;" id="garageHp">115 к.с.</b> | 
+                                Мощност: <b style="color: #fff;" id="garageHp">115 к.с.</b> |
                                 Тегло: <b style="color: #fff;" id="garageWeight">1280 кг</b> |
                                 Стикери: <b style="color: #facc15;" id="garageStickerText">Няма</b>
                             </p>
@@ -414,9 +445,19 @@
                         <div class="cards-grid" id="tracksGrid"></div>
                     </div>
 
-                    <!-- ТУНИНГ -->
+                    <!-- ТУНИНГ СЕРВИЗ (4 НИВА НА РЕДКОСТ: COMMON, RARE, EPIC, LEGENDARY) -->
                     <div id="tab-tuning" class="tab-pane">
-                        <div class="section-title"><span>🔧 Тунинг Сервиз</span></div>
+                        <div class="section-title">
+                            <span>🔧 Тунинг Сервиз (4 Нива на Редкост)</span>
+                            <span style="font-size: 12px; color: #a1a1aa;" id="tuningCarLabel">За активната кола</span>
+                        </div>
+                        <div class="filter-bar">
+                            <button class="btn btn-gray" onclick="setRarityFilter('all')">Всички</button>
+                            <button class="btn btn-gray" onclick="setRarityFilter('common')">Common</button>
+                            <button class="btn btn-blue" onclick="setRarityFilter('rare')">Rare</button>
+                            <button class="btn" style="background:#7e22ce; color:#fff;" onclick="setRarityFilter('epic')">Epic</button>
+                            <button class="btn btn-red" onclick="setRarityFilter('legendary')">Legendary</button>
+                        </div>
                         <div class="cards-grid" id="tuningGrid"></div>
                     </div>
 
@@ -463,12 +504,11 @@
                         <div class="cards-grid" id="playerMarketGrid"></div>
                     </div>
 
-                    <!-- УЧЕБЕН ЦЕНТЪР (АКАДЕМИЯ ЗА ПИЛОТИ) -->
+                    <!-- УЧЕБЕН ЦЕНТЪР -->
                     <div id="tab-academy" class="tab-pane">
                         <div class="section-title"><span>📚 Учебен Център (Академия за Пилоти)</span></div>
-                        
+
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;" id="academyContainer">
-                            <!-- ИНТЕЛЕКТ (ВОДАЧА) -->
                             <div style="background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 14px;" id="intelBox">
                                 <h4 style="color: #38bdf8; margin-bottom: 6px;">🧠 Интелект (Пилот)</h4>
                                 <p style="font-size: 12px; color: #a1a1aa; margin-bottom: 8px;">Тренирай реакцията и стабилността си на пътя.</p>
@@ -476,7 +516,6 @@
                                 <button class="btn btn-blue" onclick="trainAcademy('intel')">Тренирай (500 лв.)</button>
                             </div>
 
-                            <!-- СИЛА (КОЛАТА) -->
                             <div style="background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 14px;" id="strengthBox">
                                 <h4 style="color: #ff5500; margin-bottom: 6px;">💪 Сила (Техника)</h4>
                                 <p style="font-size: 12px; color: #a1a1aa; margin-bottom: 8px;">Укрепи издръжливостта на автомобила си.</p>
@@ -485,7 +524,6 @@
                             </div>
                         </div>
 
-                        <!-- НАСТАВНИЦИ И МЕХАНИЦИ (КУПУВАТ СЕ С КРЕДИТИ) -->
                         <div style="background: #191922; border: 1px solid #eab308; border-radius: 6px; padding: 14px;">
                             <h4 style="color: #facc15; margin-bottom: 6px;">👥 Наеми Наставник / Механик (С VIP Кредити)</h4>
                             <p style="font-size: 12px; color: #a1a1aa; margin-bottom: 10px;">Професионалните ментори ти дават постоянен бонус към гонките.</p>
@@ -504,20 +542,130 @@
                         </div>
                     </div>
 
-                    <!-- ГРАД И БАНКА -->
+                    <!-- ГРАД И БАНКА С ПОДМЕНЮТА -->
                     <div id="tab-city" class="tab-pane">
-                        <div class="section-title"><span>🏙️ Градски център & Банка</span></div>
-                        <div style="background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 18px; margin-bottom: 16px;">
-                            <h3 style="color: #4ade80; margin-bottom: 6px;">🏦 Улична Банка</h3>
-                            <p style="font-size: 12px; color: #a1a1aa; margin-bottom: 12px;">Пази парите си в безопасност от загуби на улицата!</p>
-                            <p style="font-size: 13px; margin-bottom: 8px;">Пари в банката: <b style="color: #4ade80;" id="bankMoneyText">0 лв.</b></p>
-                            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-                                <input type="number" id="bankAmount" placeholder="Сума" style="padding: 6px; background: #111; border: 1px solid #444; color:#fff; border-radius:4px;">
-                                <button class="btn btn-green" onclick="bankDeposit()">Внеси</button>
-                                <button class="btn btn-blue" onclick="bankWithdraw()">Тегли</button>
+                        <div class="section-title">
+                            <span>🏦 Градска Банка</span>
+                            <span style="font-size: 12px; color: #4ade80;">Депозит: <b id="bankMoneyText">0 лв.</b></span>
+                        </div>
+
+                        <div class="bank-subtabs">
+                            <button class="bank-subtab-btn active" onclick="switchBankSubtab(event, 'bsub-bank')">БАНКА</button>
+                            <button class="bank-subtab-btn" onclick="switchBankSubtab(event, 'bsub-taxes')">ДАНЪЦИ</button>
+                            <button class="bank-subtab-btn" onclick="switchBankSubtab(event, 'bsub-loan')">ЗАЕМ</button>
+                            <button class="bank-subtab-btn" onclick="switchBankSubtab(event, 'bsub-vault')">СЕЙФОВЕ</button>
+                            <button class="bank-subtab-btn" onclick="switchBankSubtab(event, 'bsub-bonus')">БОНУСИ</button>
+                            <button class="bank-subtab-btn" onclick="switchBankSubtab(event, 'bsub-help')">ПОМОЩ</button>
+                        </div>
+
+                        <!-- ПОДМЕНЮ 1: БАНКА (ЧЕЙНДЖ + ДЕПОЗИТИ) -->
+                        <div id="bsub-bank" class="bank-subpanel active">
+                            <div class="bank-two-col">
+                                <div class="bank-box">
+                                    <h4>💱 ЧЕЙНДЖ</h4>
+                                    <p style="font-size:12px; color:#d4d4d8;">Курс: <b>1 кредит = 10 000 лв.</b> (макс 500 кредита)</p>
+                                    <div class="bank-row">
+                                        <input type="number" id="exCreditsInput" min="1" max="500" placeholder="Кредити">
+                                        <button class="btn btn-gold" onclick="doExchange('credits_to_money')">Вземи пари</button>
+                                    </div>
+
+                                    <hr style="border-color:#26262e; margin:12px 0;">
+
+                                    <p style="font-size:12px; color:#d4d4d8;">Курс: <b>500 лв. = 1 връзка</b> (макс 100 връзки)</p>
+                                    <div class="bank-row">
+                                        <input type="number" id="exConnInput" min="1" max="100" placeholder="Връзки">
+                                        <button class="btn btn-blue" onclick="doExchange('money_to_connections')">Получи връзки</button>
+                                    </div>
+                                </div>
+
+                                <div class="bank-box">
+                                    <h4>💰 ДЕПОЗИТИ</h4>
+                                    <p style="font-size:12px; color:#a1a1aa;">Депозирани: <b style="color:#4ade80;" id="depCurrentVal">0</b> лв.</p>
+                                    <p style="font-size:12px; color:#a1a1aa;">Лимит за депозит: <b style="color:#fff;" id="depCapVal">65 000</b> лв.</p>
+                                    <p style="font-size:12px; color:#a1a1aa;">Лихва: <b style="color:#facc15;" id="depRateVal">0.6%</b> на ден</p>
+
+                                    <div class="bank-row">
+                                        <input type="number" id="bankAmount" placeholder="Сума в лв.">
+                                        <button class="btn btn-green" onclick="bankDeposit()">Депозит</button>
+                                        <button class="btn btn-blue" onclick="bankWithdraw()">Изтегли</button>
+                                    </div>
+                                </div>
                             </div>
-                            <hr style="border-color: #333; margin: 12px 0;">
-                            <button class="btn btn-gold" onclick="takeLoan()">Вземи заем (5000 лв.)</button>
+                        </div>
+
+                        <!-- ПОДМЕНЮ 2: ДАНЪЦИ -->
+                        <div id="bsub-taxes" class="bank-subpanel">
+                            <div class="bank-box">
+                                <h4>🧾 ДАНЪЦИ</h4>
+                                <p style="font-size:13px; color:#d4d4d8;">Неплатени данъци: <b style="color:#f87171;" id="taxUnpaidVal">0</b> лв.</p>
+                                <div class="bank-row">
+                                    <button class="btn btn-gold" onclick="payTaxes()">Плати данъците</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ПОДМЕНЮ 3: ЗАЕМ -->
+                        <div id="bsub-loan" class="bank-subpanel">
+                            <div class="bank-box">
+                                <h4>🏦 ЗАЕМ</h4>
+                                <p style="font-size:12px; color:#a1a1aa;">Макс заем за твоето ниво: <b style="color:#fff;" id="loanMaxVal">20 000</b> лв. | Лихва: <b>10%</b> | Срок: <b>7 дни</b></p>
+                                <div class="bank-row">
+                                    <input type="number" id="loanTakeInput" placeholder="Сума за заем">
+                                    <button class="btn btn-gold" onclick="takeLoan()">Изтегли заем</button>
+                                </div>
+                                <div id="loanActiveBox" style="display:none; margin-top:12px; border-top:1px solid #26262e; padding-top:10px;">
+                                    <p style="font-size:12px; color:#facc15;" id="loanActiveInfo"></p>
+                                    <div class="bank-row">
+                                        <input type="number" id="loanRepayInput" placeholder="Вноска в лв.">
+                                        <button class="btn btn-blue" onclick="repayLoan()">Погаси</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ПОДМЕНЮ 4: СЕЙФОВЕ -->
+                        <div id="bsub-vault" class="bank-subpanel">
+                            <div class="bank-box">
+                                <h4>🔐 СЕЙФОВЕ</h4>
+                                <p style="font-size:12px; color:#d4d4d8;">
+                                    В сейфа — Пари: <b style="color:#4ade80;" id="vaultMoneyVal">0</b> лв. |
+                                    Кредити: <b style="color:#facc15;" id="vaultCreditsVal">0</b> |
+                                    Връзки: <b style="color:#38bdf8;" id="vaultConnVal">0</b>
+                                </p>
+                                <div class="bank-row">
+                                    <select id="vaultAssetSelect">
+                                        <option value="money">Пари (лв.)</option>
+                                        <option value="credits">Кредити</option>
+                                        <option value="connections">Връзки</option>
+                                    </select>
+                                    <input type="number" id="vaultAmountInput" placeholder="Количество">
+                                    <button class="btn btn-green" onclick="vaultOp('in')">Прибери</button>
+                                    <button class="btn btn-gray" onclick="vaultOp('out')">Извади</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ПОДМЕНЮ 5: БОНУСИ -->
+                        <div id="bsub-bonus" class="bank-subpanel">
+                            <div class="bank-box">
+                                <h4>🎁 ЕЖЕДНЕВЕН БОНУС</h4>
+                                <p style="font-size:13px; color:#d4d4d8;" id="bonusInfoText">На всеки 24 часа: <b style="color:#4ade80;">1 000 лв.</b> + <b style="color:#38bdf8;">5 връзки</b></p>
+                                <div class="bank-row">
+                                    <button class="btn btn-gold" id="btnClaimBonus" onclick="claimBankBonus()">Вземи бонуса</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ПОДМЕНЮ 6: ПОМОЩ -->
+                        <div id="bsub-help" class="bank-subpanel">
+                            <div class="bank-box">
+                                <h4>❓ ПОМОЩ И ПРАВИЛА</h4>
+                                <p style="font-size:12px; color:#a1a1aa; line-height:1.6;">
+                                    • <b>Чейндж:</b> 1 кредит = 10 000 лв. (макс 500); 500 лв. = 1 връзка (макс 100).<br>
+                                    • <b>Депозити:</b> 0.6% дневна лихва, лимит 50 000 + (15 000 × ниво).<br>
+                                    • <b>Заеми:</b> до 20 000 × ниво лв., 10% лихва, срок 7 дни.
+                                </p>
+                            </div>
                         </div>
                     </div>
 
@@ -541,11 +689,11 @@
                         <div class="section-title"><span>📰 Уличен Вестник & Обяви</span></div>
                         <div style="background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 14px; font-size: 13px; line-height: 1.5;">
                             <h4 style="color: #facc15; margin-bottom: 4px;">📰 Брой №1 на "Драг Хроники"</h4>
-                            <p style="color: #ccc; margin-bottom: 10px;">Новият Автобояджия и студиото за стикери отвориха врати. Пилотите вече могат да променят визията на бегачките си!</p>
+                            <p style="color: #ccc; margin-bottom: 10px;">Отвориха Ф1 отборите от 12-о ниво (30 000 лв. + 300 връзки) и новата банка с депозити и сейфове!</p>
                         </div>
                     </div>
 
-                    <!-- ОТБОРИ -->
+                    <!-- ОТБОРИ В СТИЛ ФОРМУЛА 1 -->
                     <div id="tab-crews" class="tab-pane">
                         <div class="section-title"><span>👥 Отбори & Формула 1 Клубове (От Ниво 12)</span></div>
                         <div id="crewContentArea"></div>
@@ -642,9 +790,9 @@
                         <div class="part-slot">🌀<span>Турбо</span></div>
                         <div class="part-slot">💻<span>Чип</span></div>
                         <div class="part-slot">🛞<span>Гуми</span></div>
-                        <div class="part-slot">💨<span>Филтър</span></div>
+                        <div class="part-slot">💨<span>Генерация</span></div>
                         <div class="part-slot">🔩<span>Окачване</span></div>
-                        <div class="part-slot">🔥<span>Нитро</span></div>
+                        <div class="part-slot">🛑<span>Спирачки</span></div>
                     </div>
                 </div>
             </aside>
@@ -652,7 +800,6 @@
     </div>
 
     <!-- МОДАЛИ -->
-    <!-- МОДАЛ ЗА СМЯНА НА АВАТАР -->
     <div class="modal-overlay" id="avatarModal">
         <div class="modal-box" style="text-align: center;">
             <h3 style="color: #facc15; font-size: 16px;">😎 Избери нов аватар</h3>
@@ -693,8 +840,10 @@
 
     <script>
         let state = {
+            userId: null,
+            useDb: false,
             username: 'УличенПилот',
-            money: 2500,
+            money: 15000,
             bankMoney: 0,
             credits: 25,
             connections: 0,
@@ -702,16 +851,19 @@
             xp: 10,
             level: 1,
             wins: 0,
-            isVip: true, // По подразбиране е VIP за тест на аватарите
+            isVip: true,
             avatar: '😎',
             intelLvl: 1,
             strengthLvl: 1,
             hasMechanic: false,
             hasCoach: false,
+            crewId: null,
             myCrew: null,
             carColor: 'transparent',
             sticker: 'Няма',
             car: {
+                id: null,
+                catalogId: 1,
                 name: 'Volkswagen Golf 4 1.9 TDI',
                 hp: 115,
                 weight: 1280,
@@ -721,15 +873,19 @@
             isRacing: false
         };
 
-        let playerMarketList = [{ id: 1, seller: 'TurboKing', itemName: 'Спортен филтър', price: 300 }];
-        let crewsList = [{ id: 1, name: 'Street Kings F1', leader: 'TurboKing', members: 4, points: 1450 }];
+        let dbPartsList = [];
+        let rarityFilter = 'all';
+        let bankDataCache = null;
+        let crewsCache = [];
+        let selectedCrewDetail = null;
 
-        const tuningParts = [
-            { id: 1, slot: 3, icon: '💨', name: 'Спортен филтър', hp: 10, weight: 2, price: 250 },
-            { id: 2, slot: 1, icon: '💻', name: 'Stage 1 Чип', hp: 35, weight: 0, price: 600 },
-            { id: 3, slot: 2, icon: '🛞', name: 'Олекотени джанти', hp: 0, weight: 35, price: 750 },
-            { id: 4, slot: 0, icon: '🌀', name: 'Хибридно Турбо', hp: 75, weight: -5, price: 1400 },
-            { id: 5, slot: 4, icon: '🔩', name: 'Спортно окачване', hp: 20, weight: 15, price: 1100 }
+        let playerMarketList = [{ id: 1, seller: 'TurboKing', itemName: 'Спортен филтър', price: 300 }];
+
+        const fallbackParts = [
+            { id: 101, category: 'engine', rarity: 'common', name: 'Базов Чип (1.9 TDI)', hp_bonus: 15, weight_delta: 0, price_money: 600 },
+            { id: 102, category: 'turbo', rarity: 'rare', name: 'Син Спортен Турбо Кит', hp_bonus: 35, weight_delta: -5, price_money: 1600 },
+            { id: 103, category: 'exhaust', rarity: 'epic', name: 'Епик Пистова Генерация', hp_bonus: 55, weight_delta: -15, price_money: 3400 },
+            { id: 104, category: 'tires', rarity: 'legendary', name: 'Червен Легендарен Сликс Кит', hp_bonus: 85, weight_delta: -30, price_money: 6800 }
         ];
 
         const dealershipCars = [
@@ -746,11 +902,71 @@
             { id: 4, name: 'Битка на титаните', opponent: 'Mercedes CLS 55 AMG', botHp: 476, botWeight: 1850, botImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80', reward: 2600, xp: 80 }
         ];
 
-        function enterGame() {
-            const val = document.getElementById('usernameInput').value.trim();
-            if (val) state.username = val;
+        async function loginWithDb() {
+            const username = document.getElementById('usernameInput').value.trim();
+            const password = document.getElementById('passwordInput').value.trim();
+            if (!username || !password) return alert('Въведи потребителско име и парола!');
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) return alert(data.error || 'Грешен вход!');
+
+                state.useDb = true;
+                state.userId = data.user.id;
+                state.username = data.user.username;
+                state.money = Number(data.user.money);
+                state.bankMoney = Number(data.user.bankMoney || 0);
+                state.credits = Number(data.user.credits || 0);
+                state.connections = Number(data.user.connections || 0);
+                state.fuel = Number(data.user.fuel ?? 100);
+                state.xp = Number(data.user.xp || 0);
+                state.level = Number(data.user.level || 1);
+                state.crewId = data.user.crew_id || null;
+                state.avatar = data.user.avatar || '😎';
+
+                await syncMyCarFromDb();
+                enterGame(false);
+            } catch (err) {
+                alert('Няма връзка със сървъра: ' + err.message);
+            }
+        }
+
+        async function syncMyCarFromDb() {
+            if (!state.useDb || !state.userId) return;
+            const res = await fetch('/api/my-car/' + state.userId);
+            const data = await res.json();
+            if (data.hasCar && data.car) {
+                state.car.id = data.car.id;
+                state.car.catalogId = data.car.catalog_id;
+                state.car.name = data.car.custom_name;
+                state.car.hp = Number(data.car.current_hp);
+                state.car.weight = Number(data.car.current_weight);
+                if (data.car.image_url) state.car.image = data.car.image_url;
+
+                state.equippedSlots = {};
+                (data.installedParts || []).forEach(p => {
+                    state.equippedSlots[p.category] = { name: p.name, rarity: p.rarity };
+                });
+            }
+        }
+
+        async function enterGame(isQuickDemo) {
+            if (isQuickDemo) {
+                state.useDb = false;
+                state.userId = null;
+                const val = document.getElementById('usernameInput').value.trim();
+                if (val) state.username = val;
+            }
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('mainLayout').style.display = 'grid';
+            await loadPartsFromServer();
+            await loadBankFromServer();
+            await loadCrewsFromServer();
             updateAllUI();
             renderAllGrids();
             addLog(`Добре дошъл на улицата, <span class="gold">${state.username}</span>!`);
@@ -767,7 +983,7 @@
         }
 
         function calcQuarterMile(hp, weight) {
-            let baseTime = 5.825 * Math.cbrt(weight / hp);
+            let baseTime = 5.825 * Math.cbrt(weight / Math.max(50, hp));
             if (state.hasCoach) baseTime *= 0.85;
             return Number(baseTime.toFixed(2));
         }
@@ -784,7 +1000,6 @@
             document.getElementById('bankMoneyText').innerText = state.bankMoney + ' лв.';
 
             document.getElementById('playerAvatarEmoji').innerText = state.avatar;
-
             document.getElementById('fuelText').innerText = `${state.fuel}/100`;
             document.getElementById('fuelBar').style.width = `${state.fuel}%`;
             document.getElementById('xpText').innerText = `${state.xp}/100`;
@@ -796,11 +1011,12 @@
             const time402 = calcQuarterMile(state.car.hp, state.car.weight);
             document.getElementById('topCarName').innerText = state.car.name;
             document.getElementById('topCarTime').innerText = time402 + ' сек.';
+            document.getElementById('tuningCarLabel').innerText = `${state.car.name} (#${state.car.catalogId || 1})`;
             document.getElementById('garageCarTitle').innerText = state.car.name;
             document.getElementById('garageHp').innerText = state.car.hp + ' к.с.';
             document.getElementById('garageWeight').innerText = state.car.weight + ' кг';
             document.getElementById('garageStickerText').innerText = state.sticker;
-            
+
             document.getElementById('garageCarImg').src = state.car.image;
             document.getElementById('playerImg').src = state.car.image;
             document.getElementById('carColorOverlay').style.backgroundColor = state.carColor;
@@ -813,7 +1029,473 @@
             renderCrewsUI();
         }
 
-        // Бърз преход от иконките до академията
+        // ==========================================
+        // ТУНИНГ СЕРВИЗ — 4 НИВА НА РЕДКОСТ
+        // ==========================================
+        async function loadPartsFromServer() {
+            try {
+                const catId = state.car.catalogId || 1;
+                const res = await fetch(`/api/parts?catalogId=${catId}`);
+                const data = await res.json();
+                dbPartsList = Array.isArray(data) && data.length > 0 ? data : fallbackParts;
+            } catch {
+                dbPartsList = fallbackParts;
+            }
+        }
+
+        function setRarityFilter(r) {
+            rarityFilter = r;
+            renderTuningGrid();
+        }
+
+        function renderTuningGrid() {
+            const list = rarityFilter === 'all'
+                ? dbPartsList
+                : dbPartsList.filter(p => (p.rarity || 'common') === rarityFilter);
+
+            const rarityLabels = {
+                common: 'Common',
+                rare: 'Rare',
+                epic: 'Epic',
+                legendary: 'Legendary'
+            };
+
+            document.getElementById('tuningGrid').innerHTML = list.map(p => {
+                const rar = p.rarity || 'common';
+                const hpBonus = Number(p.hp_bonus || p.bonus_hp || 0);
+                const wtDelta = Number(p.weight_delta || 0);
+                const price = Number(p.price_money || 0);
+                const installed = state.equippedSlots[p.category]?.name === p.name;
+
+                return `
+                    <div class="item-card card-${rar}">
+                        <div>
+                            <span class="rarity-badge rarity-${rar}">${rarityLabels[rar] || rar}</span>
+                            <h4>${p.name}</h4>
+                            <p style="margin-top:4px;">Категория: <b>${p.category}</b></p>
+                            <p>+${hpBonus} к.с. | ${wtDelta} кг</p>
+                        </div>
+                        <button class="btn ${installed ? 'btn-gray' : 'btn-red'}" ${installed ? 'disabled' : ''} onclick="buyTuning(${p.id})">
+                            ${installed ? 'Монтирано' : `Купи (${price} лв.)`}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function buyTuning(partId) {
+            const part = dbPartsList.find(x => Number(x.id) === Number(partId));
+            if (!part) return;
+
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/buy-part', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, partId: part.id })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) return alert(data.error || 'Грешка при покупка!');
+                state.money = Number(data.money);
+                await syncMyCarFromDb();
+                addLog(`🔧 Монтира <span class="gold">${part.name}</span> (${part.rarity})!`);
+                updateAllUI();
+                renderTuningGrid();
+                return;
+            }
+
+            const price = Number(part.price_money || 0);
+            if (state.money < price) return alert('Нямаш достатъчно пари!');
+            state.money -= price;
+            state.car.hp += Number(part.hp_bonus || 0);
+            state.car.weight = Math.max(650, state.car.weight + Number(part.weight_delta || 0));
+            state.equippedSlots[part.category] = { name: part.name, rarity: part.rarity };
+            addLog(`🔧 Монтира <span class="gold">${part.name}</span> (${part.rarity})!`);
+            updateAllUI();
+            renderTuningGrid();
+        }
+
+        // ==========================================
+        // БАНКА — ПОДМЕНЮТА
+        // ==========================================
+        function switchBankSubtab(event, subId) {
+            document.querySelectorAll('.bank-subpanel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.bank-subtab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(subId).classList.add('active');
+            if (event && event.currentTarget) event.currentTarget.classList.add('active');
+        }
+
+        async function loadBankFromServer() {
+            if (!state.useDb || !state.userId) {
+                renderBankLocal();
+                return;
+            }
+            const res = await fetch('/api/bank/' + state.userId);
+            const data = await res.json();
+            if (!res.ok) return;
+            bankDataCache = data;
+            state.money = Number(data.user.money);
+            state.bankMoney = Number(data.user.bank_money);
+            state.credits = Number(data.user.credits);
+            state.connections = Number(data.user.connections);
+            state.level = Number(data.user.level);
+
+            document.getElementById('depCurrentVal').innerText = data.account.deposited_money;
+            document.getElementById('depCapVal').innerText = data.account.deposit_cap;
+            document.getElementById('depRateVal').innerText = data.account.daily_interest_pct + '%';
+            document.getElementById('taxUnpaidVal').innerText = data.account.unpaid_tax;
+            document.getElementById('loanMaxVal').innerText = data.account.max_loan;
+            document.getElementById('vaultMoneyVal').innerText = data.account.vault_money;
+            document.getElementById('vaultCreditsVal').innerText = data.account.vault_credits;
+            document.getElementById('vaultConnVal').innerText = data.account.vault_connections;
+            document.getElementById('btnClaimBonus').disabled = !data.account.can_claim_bonus;
+
+            const activeLoan = (data.loans || []).find(l => l.status === 'active' || l.status === 'overdue');
+            const loanBox = document.getElementById('loanActiveBox');
+            if (activeLoan) {
+                const rem = Number(activeLoan.total_due) - Number(activeLoan.paid_amount);
+                loanBox.style.display = 'block';
+                document.getElementById('loanActiveInfo').innerText =
+                    `За връщане: ${activeLoan.total_due} лв. | Платено: ${activeLoan.paid_amount} лв. | Остатък: ${rem} лв.`;
+            } else {
+                loanBox.style.display = 'none';
+            }
+        }
+
+        function renderBankLocal() {
+            const cap = 50000 + state.level * 15000;
+            document.getElementById('depCurrentVal').innerText = state.bankMoney;
+            document.getElementById('depCapVal').innerText = cap;
+            document.getElementById('depRateVal').innerText = '0.6%';
+            document.getElementById('loanMaxVal').innerText = state.level * 20000;
+        }
+
+        async function doExchange(direction) {
+            const amt = Math.floor(Number(
+                direction === 'credits_to_money'
+                    ? document.getElementById('exCreditsInput').value
+                    : document.getElementById('exConnInput').value
+            ));
+            if (!amt || amt <= 0) return alert('Въведи сума!');
+
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/bank/exchange', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, direction, amount: amt })
+                });
+                const d = await res.json();
+                if (!res.ok) return alert(d.error);
+                await loadBankFromServer();
+                updateAllUI();
+                addLog('💱 Успешен чейндж в банката!');
+                return;
+            }
+
+            if (direction === 'credits_to_money') {
+                if (amt > 500 || state.credits < amt) return alert('Невалидна сума или лимит (макс 500)!');
+                state.credits -= amt;
+                state.money += amt * 10000;
+            } else {
+                if (amt > 100 || state.money < amt * 500) return alert('Невалидна сума или лимит (макс 100)!');
+                state.money -= amt * 500;
+                state.connections += amt;
+            }
+            updateAllUI();
+            renderBankLocal();
+        }
+
+        async function bankDeposit() {
+            const amt = Math.floor(Number(document.getElementById('bankAmount').value));
+            if (!amt || amt <= 0) return;
+
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/bank/deposit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, action: 'deposit', amount: amt })
+                });
+                const d = await res.json();
+                if (!res.ok) return alert(d.error);
+                await loadBankFromServer();
+                updateAllUI();
+                return;
+            }
+            if (amt > state.money) return;
+            state.money -= amt;
+            state.bankMoney += amt;
+            updateAllUI();
+            renderBankLocal();
+        }
+
+        async function bankWithdraw() {
+            const amt = Math.floor(Number(document.getElementById('bankAmount').value));
+            if (!amt || amt <= 0) return;
+
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/bank/deposit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, action: 'withdraw', amount: amt })
+                });
+                const d = await res.json();
+                if (!res.ok) return alert(d.error);
+                await loadBankFromServer();
+                updateAllUI();
+                return;
+            }
+            if (amt > state.bankMoney) return;
+            state.bankMoney -= amt;
+            state.money += amt;
+            updateAllUI();
+            renderBankLocal();
+        }
+
+        async function payTaxes() {
+            if (!state.useDb || !state.userId) return alert('Нямаш неплатени данъци.');
+            const res = await fetch('/api/bank/taxes/pay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: state.userId })
+            });
+            const d = await res.json();
+            if (!res.ok) return alert(d.error);
+            await loadBankFromServer();
+            updateAllUI();
+            addLog('🧾 Плати данъците си!');
+        }
+
+        async function takeLoan() {
+            const amt = Math.floor(Number(document.getElementById('loanTakeInput').value || 5000));
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/bank/loan/take', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, amount: amt })
+                });
+                const d = await res.json();
+                if (!res.ok) return alert(d.error);
+                await loadBankFromServer();
+                updateAllUI();
+                addLog(`🏦 Изтегли заем ${amt} лв.!`);
+                return;
+            }
+            state.money += amt;
+            updateAllUI();
+        }
+
+        async function repayLoan() {
+            const amt = Math.floor(Number(document.getElementById('loanRepayInput').value));
+            if (!state.useDb || !state.userId || !amt) return;
+            const res = await fetch('/api/bank/loan/repay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: state.userId, amount: amt })
+            });
+            const d = await res.json();
+            if (!res.ok) return alert(d.error);
+            await loadBankFromServer();
+            updateAllUI();
+        }
+
+        async function vaultOp(action) {
+            const asset = document.getElementById('vaultAssetSelect').value;
+            const amt = Math.floor(Number(document.getElementById('vaultAmountInput').value));
+            if (!state.useDb || !state.userId || !amt) return alert('Въведи сума и влез с профил от БД.');
+            const res = await fetch('/api/bank/vault', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: state.userId, asset, action, amount: amt })
+            });
+            const d = await res.json();
+            if (!res.ok) return alert(d.error);
+            await loadBankFromServer();
+            updateAllUI();
+        }
+
+        async function claimBankBonus() {
+            if (!state.useDb || !state.userId) {
+                state.money += 1000;
+                state.connections += 5;
+                updateAllUI();
+                return;
+            }
+            const res = await fetch('/api/bank/bonus/claim', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: state.userId })
+            });
+            const d = await res.json();
+            if (!res.ok) return alert(d.error);
+            await loadBankFromServer();
+            updateAllUI();
+            addLog(`🎁 Получи дневен бонус: +${d.money} лв. и +${d.connections} връзки!`);
+        }
+
+        // ==========================================
+        // ОТБОРИ В СТИЛ ФОРМУЛА 1 (НИВО 12+, 30 000 ЛВ. + 300 ВРЪЗКИ)
+        // ==========================================
+        async function loadCrewsFromServer() {
+            if (!state.useDb) return;
+            const res = await fetch('/api/crews');
+            const data = await res.json();
+            if (res.ok && Array.isArray(data.crews)) {
+                crewsCache = data.crews;
+                if (state.crewId) {
+                    const detRes = await fetch('/api/crews/' + state.crewId);
+                    if (detRes.ok) selectedCrewDetail = await detRes.json();
+                }
+            }
+        }
+
+        function renderCrewsUI() {
+            const area = document.getElementById('crewContentArea');
+            if (state.level < 12) {
+                area.innerHTML = `
+                    <div class="crew-box" style="text-align:center;">
+                        <h3 style="color:#f87171;">🔒 Заключено (Изисква Ниво 12)</h3>
+                        <p style="font-size:12px; color:#a1a1aa; margin-top:6px;">Създаване на Ф1 отбор: <b>30 000 лв.</b> + <b>300 връзки</b>. Кандидатстване за роля (Пилот, Гумаджия, Механик, Инженер) и отборни гонки.</p>
+                    </div>`;
+                return;
+            }
+
+            let html = `
+                <div class="crew-box">
+                    <p style="font-size:12px; color:#38bdf8;">Твоите Връзки: <b>${state.connections}</b> | Пари: <b>${state.money} лв.</b> | Изискване за отбор: <b>30 000 лв. + 300 връзки</b></p>
+                    <div class="bank-row">
+                        <input type="text" id="newCrewName" placeholder="Име на отбора">
+                        <input type="text" id="newCrewTag" maxlength="6" placeholder="Таг (F1)" style="width:85px;">
+                        <button class="btn btn-green" onclick="createCrew()">Създай Отбор</button>
+                    </div>
+                </div>`;
+
+            if (selectedCrewDetail && selectedCrewDetail.crew) {
+                const c = selectedCrewDetail.crew;
+                const roleNames = {
+                    team_principal: 'Шеф на отбора',
+                    driver: 'Пилот',
+                    tire_tech: 'Гумаджия',
+                    mechanic: 'Механик',
+                    race_engineer: 'Инженер'
+                };
+                html += `
+                    <div class="crew-box">
+                        <h4 style="color:#facc15;">🏎️ Моят отбор: [${c.tag}] ${c.name} (Победи: ${c.wins} | Респект: ${c.crew_respect})</h4>
+                        <table class="crew-table">
+                            <thead><tr><th>Пилот</th><th>Позиция (Ф1)</th><th>Ниво</th><th>Кола</th></tr></thead>
+                            <tbody>
+                                ${(selectedCrewDetail.members || []).map(m => `
+                                    <tr>
+                                        <td>${m.username}</td>
+                                        <td><b>${roleNames[m.role] || m.role}</b></td>
+                                        <td>${m.level}</td>
+                                        <td>${m.car_name || '-'} (${m.current_hp || 0} к.с.)</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            }
+
+            if (crewsCache.length > 0) {
+                html += `
+                    <div class="crew-box">
+                        <h4 style="color:#38bdf8;">🏁 Списък с отбори — Кандидатстване за роля & Отборни гонки</h4>
+                        <table class="crew-table">
+                            <thead><tr><th>Отбор</th><th>Членове</th><th>Победи</th><th>Позиция</th><th>Действия</th></tr></thead>
+                            <tbody>
+                                ${crewsCache.map(cr => `
+                                    <tr>
+                                        <td><b>[${cr.tag}] ${cr.name}</b></td>
+                                        <td>${cr.members_count}</td>
+                                        <td>${cr.wins}</td>
+                                        <td>
+                                            <select id="roleSelect_${cr.id}" style="background:#09090b; color:#fff; border:1px solid #444; padding:4px; border-radius:4px;">
+                                                <option value="driver">Пилот</option>
+                                                <option value="tire_tech">Гумаджия</option>
+                                                <option value="mechanic">Механик</option>
+                                                <option value="race_engineer">Инженер</option>
+                                            </select>
+                                        </td>
+                                        <td style="display:flex; gap:5px; flex-wrap:wrap;">
+                                            <button class="btn btn-blue" onclick="applyToCrew(${cr.id})">Кандидатствай</button>
+                                            <button class="btn btn-red" onclick="raceCrew(${cr.id})">Отборна гонка</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>`;
+            }
+
+            area.innerHTML = html;
+        }
+
+        async function createCrew() {
+            const name = document.getElementById('newCrewName')?.value?.trim();
+            const tag = document.getElementById('newCrewTag')?.value?.trim();
+            if (!name || !tag) return alert('Въведи име и таг на отбора!');
+
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/crews/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, name, tag })
+                });
+                const d = await res.json();
+                if (!res.ok) return alert(d.error);
+                state.crewId = d.crewId;
+                state.money -= 30000;
+                state.connections -= 300;
+                await loadCrewsFromServer();
+                updateAllUI();
+                addLog(`🏁 Създаде отбор <span class="gold">[${tag}] ${name}</span>!`);
+                return;
+            }
+
+            if (state.money < 30000 || state.connections < 300) {
+                return alert('Нужни са 30 000 лв. и 300 връзки!');
+            }
+            state.money -= 30000;
+            state.connections -= 300;
+            state.myCrew = `[${tag.toUpperCase()}] ${name}`;
+            updateAllUI();
+        }
+
+        async function applyToCrew(crewId) {
+            if (!state.useDb || !state.userId) return alert('Влез с профил от базата за кандидатстване.');
+            const desiredRole = document.getElementById('roleSelect_' + crewId)?.value || 'driver';
+            const res = await fetch('/api/crews/apply', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: state.userId, crewId, desiredRole })
+            });
+            const d = await res.json();
+            if (!res.ok) return alert(d.error);
+            addLog('📩 Кандидатурата за позиция в отбора е изпратена!');
+            alert(d.message);
+        }
+
+        async function raceCrew(defenderCrewId) {
+            if (!state.useDb || !state.userId) return alert('Влез с профил от базата за отборни гонки.');
+            const res = await fetch('/api/crews/race', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: state.userId, defenderCrewId })
+            });
+            const d = await res.json();
+            if (!res.ok) return alert(d.error);
+            await loadCrewsFromServer();
+            updateAllUI();
+            const msg = d.won
+                ? `🏆 Отборна победа! Сила ${d.challengerPower} срещу ${d.defenderPower} (+${d.rewardMoney} лв. в касата).`
+                : `❌ Отборна загуба. Сила ${d.challengerPower} срещу ${d.defenderPower}.`;
+            addLog(msg);
+            alert(msg);
+        }
+
+        // ==========================================
+        // ОСТАНАЛИ ФУНКЦИИ (АКАДЕМИЯ, КОЛИ, ГОНКИ)
+        // ==========================================
         function quickGoAcademy(type) {
             switchTab(null, 'tab-academy');
             if (type === 'strength') {
@@ -825,7 +1507,6 @@
             }
         }
 
-        // Смяна на аватар (Безплатно за VIP, иначе 1 кредит)
         function openAvatarModal() { document.getElementById('avatarModal').style.display = 'flex'; }
         function closeAvatarModal() { document.getElementById('avatarModal').style.display = 'none'; }
 
@@ -840,7 +1521,6 @@
             updateAllUI();
         }
 
-        // Боядисване на колата и стикери
         function paintCar(color, name) {
             state.carColor = color;
             addLog(`Пребоядиса колата в цвят <span class="gold">${name}</span>!`);
@@ -854,12 +1534,11 @@
                 state.credits -= cost;
             }
             state.sticker = stickerName;
-            state.car.hp += 5; // Малък бонус конски сили от тунинг визия
+            state.car.hp += 5;
             addLog(`Постави стикер <span class="gold">${stickerName}</span> на колата! (+5 к.с.)`);
             updateAllUI();
         }
 
-        // Академия тренировки
         function trainAcademy(type) {
             const cost = 500;
             if (state.money < cost) return alert('Нямаш достатъчно пари за тренировка!');
@@ -895,18 +1574,7 @@
         }
 
         function renderAllGrids() {
-            document.getElementById('tuningGrid').innerHTML = tuningParts.map(p => {
-                const owned = state.equippedSlots[p.slot]?.name === p.name;
-                return `
-                    <div class="item-card">
-                        <h4>${p.icon} ${p.name}</h4>
-                        <p>+${p.hp} к.с.</p>
-                        <button class="btn ${owned ? 'btn-gray' : 'btn-red'}" ${owned ? 'disabled' : ''} onclick="buyTuning(${p.id})">
-                            ${owned ? 'Монтирано' : `Купи (${p.price} лв.)`}
-                        </button>
-                    </div>
-                `;
-            }).join('');
+            renderTuningGrid();
 
             document.getElementById('playerMarketGrid').innerHTML = playerMarketList.map(item => `
                 <div class="item-card black-market-card">
@@ -941,18 +1609,6 @@
             `).join('');
         }
 
-        function bankDeposit() {
-            const amt = Number(document.getElementById('bankAmount').value);
-            if (!amt || amt <= 0 || amt > state.money) return;
-            state.money -= amt; state.bankMoney += amt; updateAllUI();
-        }
-        function bankWithdraw() {
-            const amt = Number(document.getElementById('bankAmount').value);
-            if (!amt || amt <= 0 || amt > state.bankMoney) return;
-            state.bankMoney -= amt; state.money += amt; updateAllUI();
-        }
-        function takeLoan() { state.money += 5000; updateAllUI(); }
-
         function playDice() {
             if (state.money < 300) return;
             state.money -= 300;
@@ -966,39 +1622,27 @@
             updateAllUI();
         }
 
-        function renderCrewsUI() {
-            const area = document.getElementById('crewContentArea');
-            if (state.level < 12) {
-                area.innerHTML = `<div style="padding:20px; text-align:center;"><h3 style="color:#f87171;">🔒 Заключено (Изисква Ниво 12)</h3></div>`;
+        async function buyCar(id, type) {
+            const c = dealershipCars.find(x => x.id === id);
+            if (!c) return;
+
+            if (state.useDb && state.userId) {
+                const res = await fetch('/api/buy-car', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: state.userId, catalogId: c.id, payType: type })
+                });
+                const d = await res.json();
+                if (!res.ok) return alert(d.error);
+                state.money = Number(d.user.money);
+                state.credits = Number(d.user.credits);
+                await syncMyCarFromDb();
+                await loadPartsFromServer();
+                updateAllUI();
+                renderAllGrids();
                 return;
             }
 
-            let html = `<div style="margin-bottom:15px;"><p style="color:#38bdf8;">Твоите Връзки: <b>${state.connections}</b> (Отключват се на Ниво 15)</p></div>`;
-            if (!state.myCrew) {
-                html += `<button class="btn btn-green" onclick="createCrew()">Създай Клуб (5000 лв.)</button>`;
-            } else {
-                html += `<p style="color:#4ade80;">Ти си в отбор: ${state.myCrew}</p>`;
-                if (state.level >= 15) {
-                    html += `<button class="btn btn-gold" style="margin-top:8px;" onclick="gainConnection()">Получи Връзка под масата</button>`;
-                }
-            }
-            area.innerHTML = html;
-        }
-
-        function createCrew() {
-            if (state.money < 5000) return;
-            state.money -= 5000; state.myCrew = 'EliteRacers'; updateAllUI();
-        }
-
-        function gainConnection() {
-            if (state.level < 15) return alert('Изисква 15-то ниво!');
-            state.connections += 1;
-            addLog(`🤝 Доби нова <span style="color:#38bdf8">Връзка</span> в подземния свят!`);
-            updateAllUI();
-        }
-
-        function buyCar(id, type) {
-            const c = dealershipCars.find(x => x.id === id);
             if (type === 'money') {
                 if (state.money < c.price) return;
                 state.money -= c.price;
@@ -1006,49 +1650,43 @@
                 if (state.credits < c.credits) return;
                 state.credits -= c.credits;
             }
-            state.car = { name: c.name, hp: c.hp, weight: c.weight, image: c.image };
-            updateAllUI(); renderAllGrids();
-        }
-
-        function buyTuning(id) {
-            const p = tuningParts.find(x => x.id === id);
-            if (state.money < p.price) return;
-            state.money -= p.price;
-            state.car.hp += p.hp;
-            state.equippedSlots[p.slot] = { name: p.name, icon: p.icon };
-            updateAllUI(); renderAllGrids();
+            state.car = { id: null, catalogId: c.id, name: c.name, hp: c.hp, weight: c.weight, image: c.image };
+            await loadPartsFromServer();
+            updateAllUI();
+            renderAllGrids();
         }
 
         function sellCurrentCar() {
             state.money += 1000;
-            state.car = { name: 'Volkswagen Golf 4 1.9 TDI', hp: 115, weight: 1280, image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80' };
+            state.car = { id: null, catalogId: 1, name: 'Volkswagen Golf 4 1.9 TDI', hp: 115, weight: 1280, image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80' };
             state.equippedSlots = {};
-            updateAllUI(); renderAllGrids();
+            updateAllUI();
+            renderAllGrids();
         }
 
-        function refuelMoney() { if(state.money>=200){state.money-=200; state.fuel=100; updateAllUI();} }
-        function exchangeCredits() { if(state.credits>=10){state.credits-=10; state.money+=5000; updateAllUI();} }
-        function buyCreditsDemo() { state.credits+=15; updateAllUI(); }
-        function openAdModal() { document.getElementById('adModal').style.display='flex'; }
-        function closeAdModal() { document.getElementById('adModal').style.display='none'; }
+        function refuelMoney() { if (state.money >= 200) { state.money -= 200; state.fuel = 100; updateAllUI(); } }
+        function exchangeCredits() { if (state.credits >= 10) { state.credits -= 10; state.money += 5000; updateAllUI(); } }
+        function buyCreditsDemo() { state.credits += 15; updateAllUI(); }
+        function openAdModal() { document.getElementById('adModal').style.display = 'flex'; }
+        function closeAdModal() { document.getElementById('adModal').style.display = 'none'; }
         function publishPlayerAd() {
-            if(state.credits<5) return;
-            state.credits-=5; closeAdModal(); updateAllUI();
+            if (state.credits < 5) return;
+            state.credits -= 5; closeAdModal(); updateAllUI();
         }
-        function openSellModal() { document.getElementById('sellPartModal').style.display='flex'; }
-        function closeSellModal() { document.getElementById('sellPartModal').style.display='none'; }
+        function openSellModal() { document.getElementById('sellPartModal').style.display = 'flex'; }
+        function closeSellModal() { document.getElementById('sellPartModal').style.display = 'none'; }
         function confirmSellPart() {
             const name = document.getElementById('sellPartName').value;
             const price = Number(document.getElementById('sellPartPrice').value);
-            if(!name || !price) return;
-            playerMarketList.push({id:Date.now(), seller:state.username, itemName:name, price:price});
+            if (!name || !price) return;
+            playerMarketList.push({ id: Date.now(), seller: state.username, itemName: name, price: price });
             closeSellModal(); renderAllGrids();
         }
         function buyPlayerPart(id) {
             const idx = playerMarketList.findIndex(x => x.id === id);
-            if(idx===-1 || state.money < playerMarketList[idx].price) return;
+            if (idx === -1 || state.money < playerMarketList[idx].price) return;
             state.money -= playerMarketList[idx].price;
-            state.car.hp += 15; playerMarketList.splice(idx,1);
+            state.car.hp += 15; playerMarketList.splice(idx, 1);
             updateAllUI(); renderAllGrids();
         }
 
@@ -1070,19 +1708,49 @@
             setTimeout(() => { red.classList.remove('on'); yellow.classList.add('on'); }, 900);
             setTimeout(() => { yellow.classList.remove('on'); green.classList.add('on'); pBox.classList.add('revving'); bBox.classList.add('revving'); arena.classList.add('shaking'); }, 1500);
 
-            setTimeout(() => {
+            setTimeout(async () => {
                 pBox.classList.remove('revving'); bBox.classList.remove('revving'); arena.classList.remove('shaking');
                 const playerTime = calcQuarterMile(state.car.hp, state.car.weight);
                 const botTime = calcQuarterMile(track.botHp, track.botWeight) + (Math.random() * 0.2 - 0.1);
+                const won = playerTime <= botTime;
 
                 state.isRacing = false;
-                if (playerTime <= botTime) {
-                    state.money += track.reward; state.wins += 1; state.xp += track.xp;
-                    if (state.xp >= 100) { state.level += 1; state.xp -= 100; state.credits += 5; }
-                    addLog(`🏆 ПОБЕДА! +${track.reward} лв.`); alert(`🏆 ПОБЕДА! Печелиш +${track.reward} лв.`);
+                if (state.useDb && state.userId) {
+                    const res = await fetch('/api/race-result', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            userId: state.userId,
+                            won,
+                            rewardMoney: track.reward,
+                            fuelCost: 10,
+                            xpReward: track.xp
+                        })
+                    });
+                    const d = await res.json();
+                    if (res.ok && d.user) {
+                        state.fuel = d.user.fuel;
+                        state.money = d.user.money;
+                        state.xp = d.user.xp;
+                        state.level = d.user.level;
+                        state.credits = d.user.credits;
+                        state.wins = d.user.wins;
+                    }
                 } else {
-                    let lost = Math.min(200, state.money); state.money -= lost;
-                    addLog(`❌ ЗАГУБА! Губиш ${lost} лв.`); alert(`❌ ЗАГУБА! Губиш ${lost} лв.`);
+                    if (won) {
+                        state.money += track.reward; state.wins += 1; state.xp += track.xp;
+                        if (state.xp >= 100) { state.level += 1; state.xp -= 100; state.credits += 5; }
+                    } else {
+                        let lost = Math.min(200, state.money); state.money -= lost;
+                    }
+                }
+
+                if (won) {
+                    addLog(`🏆 ПОБЕДА! +${track.reward} лв.`);
+                    alert(`🏆 ПОБЕДА! Печелиш +${track.reward} лв.`);
+                } else {
+                    addLog(`❌ ЗАГУБА!`);
+                    alert(`❌ ЗАГУБА!`);
                 }
                 updateAllUI();
             }, 2300);
@@ -1093,6 +1761,10 @@
             document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             if (event && event.currentTarget) event.currentTarget.classList.add('active');
+
+            if (tabId === 'tab-city') loadBankFromServer();
+            if (tabId === 'tab-crews') loadCrewsFromServer().then(renderCrewsUI);
+            if (tabId === 'tab-tuning') loadPartsFromServer().then(renderTuningGrid);
         }
     </script>
 </body>
