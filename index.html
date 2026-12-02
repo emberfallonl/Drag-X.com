@@ -293,7 +293,7 @@
 <body>
 
     <div class="top-ticker">
-        🔥 Добре дошъл в DRAGX! 4 нива тунинг части, Банка с подменюта и Отбори в стил Формула 1! 🏎️💨
+        🔥 Добре дошъл в DRAGX! 20 коли в автосалона, 4 нива тунинг части, Банка с подменюта и Ф1 отбори! 🏎️💨
     </div>
 
     <div class="game-wrapper">
@@ -365,7 +365,7 @@
                 <button class="nav-item" onclick="switchTab(event, 'tab-tracks')"><span class="nav-icon">🏁</span> Улицата & Гонки</button>
                 <button class="nav-item" onclick="switchTab(event, 'tab-tuning')"><span class="nav-icon">🔧</span> Тунинг Сервиз</button>
                 <button class="nav-item" onclick="switchTab(event, 'tab-painter')"><span class="nav-icon">🎨</span> Автобояджия & Стикери</button>
-                <button class="nav-item" onclick="switchTab(event, 'tab-dealership')"><span class="nav-icon">🏛️</span> Автосалон</button>
+                <button class="nav-item" onclick="switchTab(event, 'tab-dealership')"><span class="nav-icon">🏛️</span> Автосалон (20)</button>
                 <button class="nav-item" onclick="switchTab(event, 'tab-blackmarket')"><span class="nav-icon">🕶️</span> Черен Пазар</button>
                 <button class="nav-item" onclick="switchTab(event, 'tab-academy')"><span class="nav-icon">📚</span> Учебен Център</button>
                 <button class="nav-item" onclick="switchTab(event, 'tab-city')"><span class="nav-icon">🏙️</span> Град (Банка)</button>
@@ -489,9 +489,12 @@
                         </div>
                     </div>
 
-                    <!-- АВТОСАЛОН -->
+                    <!-- АВТОСАЛОН (ВСИЧКИ 20 КОЛИ) -->
                     <div id="tab-dealership" class="tab-pane">
-                        <div class="section-title"><span>🏛️ Автосалон (Купи с Лева или Кредити)</span></div>
+                        <div class="section-title">
+                            <span>🏛️ Автосалон (20 Модела)</span>
+                            <span style="font-size: 12px; color: #facc15;" id="dealershipCountLabel">Общо: 20 коли</span>
+                        </div>
                         <div class="cards-grid" id="dealershipGrid"></div>
                     </div>
 
@@ -689,7 +692,7 @@
                         <div class="section-title"><span>📰 Уличен Вестник & Обяви</span></div>
                         <div style="background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 14px; font-size: 13px; line-height: 1.5;">
                             <h4 style="color: #facc15; margin-bottom: 4px;">📰 Брой №1 на "Драг Хроники"</h4>
-                            <p style="color: #ccc; margin-bottom: 10px;">Отвориха Ф1 отборите от 12-о ниво (30 000 лв. + 300 връзки) и новата банка с депозити и сейфове!</p>
+                            <p style="color: #ccc; margin-bottom: 10px;">Всички 20 автомобила вече са налични в автосалона! Отвориха и Ф1 отборите от 12-о ниво.</p>
                         </div>
                     </div>
 
@@ -703,8 +706,8 @@
                     <div id="tab-ranking" class="tab-pane">
                         <div class="section-title"><span>🏆 Топ Пилоти на Сървъра</span></div>
                         <div style="background: #121216; border: 1px solid #32323c; border-radius: 6px; padding: 12px; font-size: 13px;">
-                            <p style="padding: 6px 0; border-bottom: 1px solid #222;">🥇 <b>1. TurboKing</b> — Mercedes CLS 55 AMG (620 к.с.) | 142 победи</p>
-                            <p style="padding: 6px 0; border-bottom: 1px solid #222;">🥈 <b>2. DriftMaster</b> — Audi S3 1.8T (410 к.с.) | 98 победи</p>
+                            <p style="padding: 6px 0; border-bottom: 1px solid #222;">🥇 <b>1. TurboKing</b> — Mercedes-AMG GT Black Series (730 к.с.) | 142 победи</p>
+                            <p style="padding: 6px 0; border-bottom: 1px solid #222;">🥈 <b>2. DriftMaster</b> — Nissan GT-R R35 (485 к.с.) | 98 победи</p>
                             <p style="padding: 6px 0; color: #facc15;">🥉 <b id="rankMe">3. Ти</b> — <span id="rankMyCar">VW Golf 4</span> (<span id="rankMyHp">115</span> к.с.)</p>
                         </div>
                     </div>
@@ -777,7 +780,7 @@
                 </div>
 
                 <div class="stats-grid">
-                    <div class="stat-item"><span>💵 Пари:</span><span class="stat-val-money" id="sideMoney">2500</span></div>
+                    <div class="stat-item"><span>💵 Пари:</span><span class="stat-val-money" id="sideMoney">15000</span></div>
                     <div class="stat-item"><span>💎 Кредити:</span><span class="stat-val-credits" id="sideCredits">25</span></div>
                     <div class="stat-item"><span>🤝 Връзки:</span><span style="color:#38bdf8; font-weight:bold;" id="sideConnections">0</span></div>
                     <div class="stat-item"><span>🐎 Мощност:</span><span class="stat-val-hp" id="sideHp">115 к.с.</span></div>
@@ -888,18 +891,35 @@
             { id: 104, category: 'tires', rarity: 'legendary', name: 'Червен Легендарен Сликс Кит', hp_bonus: 85, weight_delta: -30, price_money: 6800 }
         ];
 
-        const dealershipCars = [
-            { id: 1, name: 'Volkswagen Golf 4 1.9 TDI', hp: 115, weight: 1280, price: 0, credits: 0, image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80' },
-            { id: 2, name: 'BMW E36 325i', hp: 192, weight: 1350, price: 2500, credits: 15, image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80' },
-            { id: 3, name: 'Audi S3 1.8T Quattro', hp: 240, weight: 1420, price: 5000, credits: 30, image: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80' },
-            { id: 4, name: 'Mercedes-Benz CLS 55 AMG', hp: 476, weight: 1850, price: 12000, credits: 75, image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80' }
+        // Пълен списък с всички 20 коли (синхронизира се от /api/dealership)
+        let dealershipCars = [
+            { id: 1,  name: 'Volkswagen Golf 4 1.9 TDI',    hp: 115, weight: 1280, price: 5000,   credits: 0,   requiredLevel: 1,  image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80' },
+            { id: 2,  name: 'BMW E36 325i',                 hp: 192, weight: 1350, price: 14000,  credits: 5,   requiredLevel: 2,  image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80' },
+            { id: 3,  name: 'Audi S3 1.8T Quattro',         hp: 225, weight: 1420, price: 24000,  credits: 8,   requiredLevel: 3,  image: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80' },
+            { id: 4,  name: 'Mercedes-Benz CLS 350 CGI',    hp: 306, weight: 1735, price: 42000,  credits: 14,  requiredLevel: 5,  image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80' },
+            { id: 5,  name: 'Honda Civic Type R EP3',       hp: 200, weight: 1190, price: 22000,  credits: 7,   requiredLevel: 3,  image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80' },
+            { id: 6,  name: 'Subaru Impreza WRX STI GD',    hp: 265, weight: 1470, price: 36000,  credits: 12,  requiredLevel: 4,  image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80' },
+            { id: 7,  name: 'Mitsubishi Lancer Evo VIII',   hp: 276, weight: 1410, price: 38000,  credits: 13,  requiredLevel: 5,  image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80' },
+            { id: 8,  name: 'Nissan Skyline GT-R R32',      hp: 280, weight: 1430, price: 55000,  credits: 18,  requiredLevel: 6,  image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80' },
+            { id: 9,  name: 'Toyota Supra MK4 2JZ-GTE',     hp: 326, weight: 1510, price: 72000,  credits: 24,  requiredLevel: 7,  image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80' },
+            { id: 10, name: 'Mazda RX-7 FD3S',              hp: 276, weight: 1260, price: 58000,  credits: 19,  requiredLevel: 6,  image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80' },
+            { id: 11, name: 'BMW M3 E46 CSL',               hp: 360, weight: 1385, price: 88000,  credits: 28,  requiredLevel: 8,  image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80' },
+            { id: 12, name: 'Audi RS4 Avant B7',            hp: 420, weight: 1650, price: 110000, credits: 35,  requiredLevel: 9,  image: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80' },
+            { id: 13, name: 'Mercedes-Benz C63 AMG W204',   hp: 457, weight: 1730, price: 135000, credits: 42,  requiredLevel: 10, image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80' },
+            { id: 14, name: 'Porsche 911 Turbo 996',        hp: 420, weight: 1540, price: 150000, credits: 48,  requiredLevel: 11, image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80' },
+            { id: 15, name: 'Nissan GT-R R35',              hp: 485, weight: 1740, price: 195000, credits: 60,  requiredLevel: 12, image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80' },
+            { id: 16, name: 'Ford Mustang Shelby GT500',    hp: 550, weight: 1780, price: 220000, credits: 68,  requiredLevel: 13, image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=800&q=80' },
+            { id: 17, name: 'Chevrolet Corvette Z06 C6',    hp: 505, weight: 1440, price: 240000, credits: 75,  requiredLevel: 14, image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80' },
+            { id: 18, name: 'BMW M5 F10 Competition',       hp: 575, weight: 1870, price: 290000, credits: 90,  requiredLevel: 16, image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80' },
+            { id: 19, name: 'Porsche 911 GT3 RS 991',       hp: 500, weight: 1420, price: 380000, credits: 115, requiredLevel: 18, image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80' },
+            { id: 20, name: 'Mercedes-AMG GT Black Series', hp: 730, weight: 1540, price: 550000, credits: 160, requiredLevel: 20, image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80' }
         ];
 
         const tracks = [
             { id: 1, name: 'Околовръстното', opponent: 'Opel Astra 1.6', botHp: 105, botWeight: 1180, botImage: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80', reward: 350, xp: 20 },
             { id: 2, name: 'Летище Божурище', opponent: 'BMW E36 325i', botHp: 192, botWeight: 1350, botImage: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=500&q=80', reward: 700, xp: 35 },
             { id: 3, name: 'Индустриална зона', opponent: 'Audi S3 1.8T', botHp: 240, botWeight: 1420, botImage: 'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=500&q=80', reward: 1300, xp: 50 },
-            { id: 4, name: 'Битка на титаните', opponent: 'Mercedes CLS 55 AMG', botHp: 476, botWeight: 1850, botImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80', reward: 2600, xp: 80 }
+            { id: 4, name: 'Битка на титаните', opponent: 'Mercedes-AMG GT Black Series', botHp: 730, botWeight: 1540, botImage: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80', reward: 2600, xp: 80 }
         ];
 
         async function loginWithDb() {
@@ -926,6 +946,7 @@
                 state.fuel = Number(data.user.fuel ?? 100);
                 state.xp = Number(data.user.xp || 0);
                 state.level = Number(data.user.level || 1);
+                state.wins = Number(data.user.wins || 0);
                 state.crewId = data.user.crew_id || null;
                 state.avatar = data.user.avatar || '😎';
 
@@ -955,6 +976,27 @@
             }
         }
 
+        async function loadDealershipFromServer() {
+            try {
+                const res = await fetch('/api/dealership');
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    dealershipCars = data.map(c => ({
+                        id: Number(c.id),
+                        name: c.name,
+                        hp: Number(c.base_hp),
+                        weight: Number(c.base_weight),
+                        price: Number(c.price_money || 0),
+                        credits: Number(c.price_credits || 0),
+                        requiredLevel: Number(c.required_level || 1),
+                        image: c.image_url || 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80'
+                    }));
+                }
+            } catch {
+                // при офлайн тест се ползват 20-те модела в dealershipCars
+            }
+        }
+
         async function enterGame(isQuickDemo) {
             if (isQuickDemo) {
                 state.useDb = false;
@@ -964,6 +1006,7 @@
             }
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('mainLayout').style.display = 'grid';
+            await loadDealershipFromServer();
             await loadPartsFromServer();
             await loadBankFromServer();
             await loadCrewsFromServer();
@@ -1584,13 +1627,15 @@
                 </div>
             `).join('');
 
+            document.getElementById('dealershipCountLabel').innerText = `Общо: ${dealershipCars.length} коли`;
             document.getElementById('dealershipGrid').innerHTML = dealershipCars.map(c => {
                 const isCur = state.car.name === c.name;
+                const reqLvl = c.requiredLevel || 1;
                 return `
                     <div class="item-card">
                         <img src="${c.image}" alt="${c.name}">
                         <h4>${c.name}</h4>
-                        <p>${c.hp} к.с. | ${c.weight} кг</p>
+                        <p>${c.hp} к.с. | ${c.weight} кг | <b>Ниво ${reqLvl}</b></p>
                         <div style="display: flex; gap: 4px; margin-top: 6px;">
                             <button class="btn ${isCur ? 'btn-gray' : 'btn-blue'}" ${isCur ? 'disabled' : ''} onclick="buyCar(${c.id}, 'money')" style="flex:1;">${c.price} лв.</button>
                             <button class="btn ${isCur ? 'btn-gray' : 'btn-gold'}" ${isCur ? 'disabled' : ''} onclick="buyCar(${c.id}, 'credits')" style="flex:1;">${c.credits} Кр.</button>
@@ -1623,7 +1668,7 @@
         }
 
         async function buyCar(id, type) {
-            const c = dealershipCars.find(x => x.id === id);
+            const c = dealershipCars.find(x => Number(x.id) === Number(id));
             if (!c) return;
 
             if (state.useDb && state.userId) {
@@ -1640,20 +1685,25 @@
                 await loadPartsFromServer();
                 updateAllUI();
                 renderAllGrids();
+                addLog(`🚗 Купи <span class="gold">${c.name}</span>!`);
                 return;
             }
 
+            if (state.level < (c.requiredLevel || 1)) {
+                return alert(`Изисква се поне Ниво ${c.requiredLevel}!`);
+            }
             if (type === 'money') {
-                if (state.money < c.price) return;
+                if (state.money < c.price) return alert('Нямаш достатъчно пари!');
                 state.money -= c.price;
             } else {
-                if (state.credits < c.credits) return;
+                if (state.credits < c.credits) return alert('Нямаш достатъчно кредити!');
                 state.credits -= c.credits;
             }
             state.car = { id: null, catalogId: c.id, name: c.name, hp: c.hp, weight: c.weight, image: c.image };
             await loadPartsFromServer();
             updateAllUI();
             renderAllGrids();
+            addLog(`🚗 Купи <span class="gold">${c.name}</span>!`);
         }
 
         function sellCurrentCar() {
@@ -1765,6 +1815,7 @@
             if (tabId === 'tab-city') loadBankFromServer();
             if (tabId === 'tab-crews') loadCrewsFromServer().then(renderCrewsUI);
             if (tabId === 'tab-tuning') loadPartsFromServer().then(renderTuningGrid);
+            if (tabId === 'tab-dealership') loadDealershipFromServer().then(renderAllGrids);
         }
     </script>
 </body>
